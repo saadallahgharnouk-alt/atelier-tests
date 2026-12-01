@@ -5,7 +5,8 @@ RUN npm ci --omit=dev
 
 FROM node:22-alpine
 ENV NODE_ENV=production
-RUN rm -rf /usr/local/lib/node_modules/npm /usr/local/lib/node_modules/corepack \
+RUN apk upgrade --no-cache \
+    && rm -rf /usr/local/lib/node_modules/npm /usr/local/lib/node_modules/corepack \
     && rm -f /usr/local/bin/npm /usr/local/bin/npx /usr/local/bin/corepack /usr/local/bin/yarn /usr/local/bin/yarnpkg \
     && rm -rf /opt/yarn-v*
 WORKDIR /app
